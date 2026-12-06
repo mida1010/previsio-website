@@ -2374,7 +2374,7 @@ function DashboardPreview() {
                         <input type="checkbox" />
                         <span className="slider"></span>
                       </label>
-                      <span className="desk-switch-label">{{ en: 'Directional logistic regression', it: 'Regressione logistica direzionale', fr: 'Régression logistique directionnelle', de: 'Richtungs-logistische Regression' }[lang]}</span>
+                      <span className="desk-switch-label">{{ en: 'Directional probability', it: 'Probabilità direzionale', fr: 'Probabilité directionnelle', de: 'Direktionale Wahrscheinlichkeit' }[lang]}</span>
                     </div>
                     <div className="desk-switch-row">
                       <label className="desk-switch">
