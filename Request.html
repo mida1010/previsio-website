@@ -474,7 +474,7 @@ const COPY = {
   fieldSurname: { en: 'SURNAME', it: 'COGNOME', fr: 'NOM', de: 'NACHNAME' },
   fieldFullName: { en: 'FULL NAME', it: 'NOME E COGNOME', fr: 'NOM COMPLET', de: 'VOLLSTÄNDIGER NAME' },
   fieldEmail:   { en: 'INSTITUTIONAL EMAIL', it: 'EMAIL', fr: 'EMAIL INSTITUTIONNEL', de: 'INSTITUTIONELLE E-MAIL' },
-  fieldCompany: { en: 'COMPANY / INSTITUTION', it: 'AZIENDA / ISTITUZIONE / PRIVATO', fr: 'SOCIÉTÉ / INSTITUTION', de: 'UNTERNEHMEN / INSTITUTION' },
+  fieldCompany: { en: 'COMPANY / INSTITUTION', it: 'AZIENDA / ISTITUZIONE / PROFESSIONISTA', fr: 'SOCIÉTÉ / INSTITUTION', de: 'UNTERNEHMEN / INSTITUTION' },
   fieldMessage: { en: 'MESSAGE (OPTIONAL)', it: 'MESSAGGIO (OPZIONALE)', fr: 'MESSAGE (OPTIONNEL)', de: 'NACHRICHT (OPTIONAL)' },
   fieldMessagePlaceholder: {
     en: 'Tell us about your use case, assets of interest, or any questions...',
@@ -649,7 +649,7 @@ function RequestApp() {
       {/* Footer */}
       <footer className="page-footer">
         <div className="container">
-          <a href="index.html">PREVISIO</a>
+          <a href="index.html">PREVISIO</a> · <a href="privacy.html">{lang === 'it' ? 'Privacy' : lang === 'fr' ? 'Confidentialité' : lang === 'de' ? 'Datenschutz' : 'Privacy'}</a> · <a href="terms.html">{lang === 'it' ? 'Termini' : lang === 'fr' ? 'Conditions' : lang === 'de' ? 'Nutzungsbedingungen' : 'Terms'}</a> · <a href="eula.html">EULA</a>
         </div>
       </footer>
     </>
@@ -657,6 +657,23 @@ function RequestApp() {
 }
 
 /* ─── Documentation Form ─── */
+function RequestPrivacyNotice({ lang }) {
+  const copy = {
+    en: ['For business, professional, institutional or academic-research purposes only. Previsio processes your contact details to respond to your request. Do not include confidential, sensitive or client data. Read the', 'Privacy Notice', ' (English or Italian) before submitting.'],
+    it: ['Solo per finalità aziendali, professionali, istituzionali o di ricerca accademica. Previsio tratta i recapiti per rispondere alla richiesta. Non inserire dati riservati, sensibili o dei clienti. Leggere l’', 'Informativa privacy', ' prima dell’invio.'],
+    fr: ['Réservé aux usages professionnels, institutionnels ou de recherche académique. Previsio traite vos coordonnées pour répondre à votre demande. Ne transmettez pas de données confidentielles, sensibles ou de clients. Consultez la', 'politique de confidentialité', ' (en anglais ou en italien) avant l’envoi.'],
+    de: ['Nur für geschäftliche, berufliche, institutionelle oder akademische Forschungszwecke. Previsio verarbeitet Ihre Kontaktdaten zur Bearbeitung Ihrer Anfrage. Übermitteln Sie keine vertraulichen, sensiblen oder Kundendaten. Lesen Sie vor dem Absenden die', 'Datenschutzerklärung', ' (Englisch oder Italienisch).'],
+  };
+  const [before, link, after] = copy[lang] || copy.en;
+  return (
+    <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--text-main)', margin: '16px 0' }}>
+      {before}{lang === 'it' ? '' : ' '}
+      <a href="privacy.html" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold-light)', textDecoration: 'underline' }}>{link}</a>
+      {after}
+    </p>
+  );
+}
+
 function DocsForm({ lang }) {
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
   const [sent, setSent] = useState(false);
@@ -762,6 +779,7 @@ function DocsForm({ lang }) {
           <textarea rows="3" placeholder={c('fieldMessagePlaceholder', lang)} value={form.message} onChange={set('message')} style={{ resize: 'vertical', minHeight: 72 }}></textarea>
         </div>
 
+        <RequestPrivacyNotice lang={lang} />
         <button type="submit" className="btn btn-gold" disabled={loading} style={{ width: '100%', marginTop: 4 }}>
           {loading ? '···' : c('docSubmit', lang)}
           {!loading && <span className="arrow">→</span>}
@@ -872,6 +890,7 @@ function TrialForm({ lang }) {
           <textarea rows="3" placeholder={c('fieldMessagePlaceholder', lang)} value={form.message} onChange={set('message')} style={{ resize: 'vertical', minHeight: 72 }}></textarea>
         </div>
 
+        <RequestPrivacyNotice lang={lang} />
         <button type="submit" className="btn btn-gold" disabled={loading} style={{ width: '100%', marginTop: 4 }}>
           {loading ? '···' : c('trialSubmit', lang)}
           {!loading && <span className="arrow">→</span>}
@@ -1004,6 +1023,7 @@ function QuoteForm({ lang }) {
           <textarea rows="3" placeholder={c('fieldMessagePlaceholder', lang)} value={form.message} onChange={set('message')} style={{ resize: 'vertical', minHeight: 72 }}></textarea>
         </div>
 
+        <RequestPrivacyNotice lang={lang} />
         <button type="submit" className="btn btn-gold" disabled={loading} style={{ width: '100%', marginTop: 4 }}>
           {loading ? '···' : c('quoteSubmit', lang)}
           {!loading && <span className="arrow">→</span>}
