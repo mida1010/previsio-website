@@ -3629,32 +3629,53 @@ function pxStripFormulas(text) {
   return { text: out, removed: removed };
 }
 
-/* Minimal, safe rich-text rendering: escape first, then bold / code /
-   lists / links. Keeps long technical answers readable. */
-const pxEscape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* Render untrusted chat text as React nodes; never generate HTML. */
 function pxFormatAnswer(text) {
-  let html = pxEscape(text);
-  html = html.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-  html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
-  html = html.replace(/Request\.html#docs/g, '<a href="' + PX_DOCS_URL + '">' + PX_DOCS_URL + '</a>');
-  html = html.replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>');
+  const h = React.createElement;
+  const inline = (value) => {
+    const result = [];
+    const tokens = /`([^`\n]+)`|\*\*([^*\n]+)\*\*|(https?:\/\/[^\s<>"'`)\]]+)|(Request\.html#docs)|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/gi;
+    let end = 0;
+    for (const match of value.matchAll(tokens)) {
+      if (match.index > end) result.push(value.slice(end, match.index));
+      const key = match.index;
+      if (match[1] !== undefined) result.push(h('code', { key }, match[1]));
+      else if (match[2] !== undefined) result.push(h('strong', { key }, match[2]));
+      else if (match[3]) result.push(h('a', { key, href: match[3], target: '_blank', rel: 'noopener noreferrer' }, match[3]));
+      else if (match[4]) result.push(h('a', { key, href: PX_DOCS_URL }, PX_DOCS_URL));
+      else result.push(h('a', { key, href: 'mailto:' + match[5] }, match[5]));
+      end = match.index + match[0].length;
+    }
+    if (end < value.length) result.push(value.slice(end));
+    return result;
+  };
   const out = [];
-  let items = null;
+  let items = [];
   let tag = null;
-  const flush = () => {if (items) {out.push('<' + tag + '>' + items + '</' + tag + '>');items = null;tag = null;}};
-  html.split('\n').forEach((raw) => {
+  const flush = () => {
+    if (tag) {
+      out.push(h(tag, { key: out.length }, items));
+      items = [];
+      tag = null;
+    }
+  };
+  for (const raw of String(text ?? '').split('\n')) {
     const line = raw.trim();
-    if (!line) {flush();return;}
+    if (!line) { flush(); continue; }
     const bullet = line.match(/^[-•*]\s+(.*)$/);
     const numbered = line.match(/^\d+[.)]\s+(.*)$/);
-    if (bullet) {if (tag !== 'ul') flush();tag = 'ul';items = (items || '') + '<li>' + bullet[1] + '</li>';return;}
-    if (numbered) {if (tag !== 'ol') flush();tag = 'ol';items = (items || '') + '<li>' + numbered[1] + '</li>';return;}
-    flush();
-    out.push('<p>' + line + '</p>');
-  });
+    if (bullet || numbered) {
+      const next = bullet ? 'ul' : 'ol';
+      if (tag !== next) flush();
+      tag = next;
+      items.push(h('li', { key: items.length }, inline((bullet || numbered)[1])));
+    } else {
+      flush();
+      out.push(h('p', { key: out.length }, inline(line)));
+    }
+  }
   flush();
-  return out.join('');
+  return out;
 }
 
 function PrevisioChatBot() {
@@ -3822,7 +3843,7 @@ function PrevisioChatBot() {
           <div className="px-chat-body" ref={bodyRef}>
             {messages.map((m, i) =>
           m.role === 'bot' ?
-          <div key={i} className="px-chat-msg bot rich" dangerouslySetInnerHTML={{ __html: pxFormatAnswer(m.text) }}></div> :
+          <div key={i} className="px-chat-msg bot rich">{pxFormatAnswer(m.text)}</div> :
 
           <div key={i} className={'px-chat-msg ' + m.role}>
                 {m.role === 'loading' && <span className="px-chat-spinner"></span>}
