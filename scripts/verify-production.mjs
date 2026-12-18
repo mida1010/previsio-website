@@ -1,5 +1,9 @@
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import assert from 'node:assert/strict';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { load } from 'cheerio';
 
 const root = process.cwd();
 
@@ -76,4 +80,40 @@ if (bootstrap.includes("fetch(sourceUrl, { cache: 'no-cache' })")) {
   throw new Error('The website is still fetching JSX for runtime compilation.');
 }
 
+// Test the real source formatter using the production React renderer.
+const source = await read('landing-v11.source.jsx');
+const formatterStart = source.indexOf('function pxFormatAnswer(text) {');
+const formatterEnd = source.indexOf('\nfunction PrevisioChatBot()', formatterStart);
+assert.ok(formatterStart >= 0 && formatterEnd > formatterStart);
+assert.ok(!/px-chat-msg bot rich[^\n]*dangerouslySetInnerHTML/.test(source));
+assert.ok(!/className:"px-chat-msg bot rich"\s*,\s*dangerouslySetInnerHTML/.test(bundle));
+const formatter = new Function('React', 'PX_DOCS_URL',
+  source.slice(formatterStart, formatterEnd) + ';return pxFormatAnswer;'
+)(React, 'Request.html#docs');
+const render = (value) => load(renderToStaticMarkup(
+  React.createElement(React.Fragment, null, formatter(value))
+), null, false);
+for (const attack of [
+  '<img src=x onerror=alert(1)>',
+  '<svg onload=alert(1)>',
+  'https://example.com/"onmouseover="alert(1)',
+  "https://example.com/' onclick='alert(1)",
+  'javascript:alert(1)',
+  '`<script>alert(1)</script>`',
+  '**<img src=x onerror=alert(1)>**'
+]) {
+  const $ = render(attack);
+  assert.equal($('img,svg,script,[onerror],[onload],[onmouseover],[onclick]').length, 0);
+  $('a').each((_, el) => {
+    assert.match($(el).attr('href'), /^(https?:\/\/|mailto:|Request\.html#docs$)/i);
+  });
+}
+const $ = render('**Title**\n- first\n- second\n1. third\n2. fourth\nhttps://example.com/?a=1&b=2\nRequest.html#docs\na@example.com');
+assert.equal($('strong').text(), 'Title');
+assert.equal($('ul li').length, 2);
+assert.equal($('ol li').length, 2);
+assert.equal($('a').eq(0).attr('href'), 'https://example.com/?a=1&b=2');
+assert.equal($('a').eq(1).attr('href'), 'Request.html#docs');
+assert.equal($('a').eq(2).attr('href'), 'mailto:a@example.com');
+console.log('Chat rendering regression checks passed.');
 console.log('Production verification passed. React is bundled and no runtime JSX compiler is loaded.');
