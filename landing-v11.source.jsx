@@ -185,19 +185,14 @@ const T = {
     whats_next_status: 'In development',
     whats_next_items: [
     {
-      title: 'Adaptive Weights by Asset and Horizon',
-      body: "A controlled adaptive-weight blending implementation already exists as an optional, default-off component. It requires compatible historical evidence and does not replace validated production weighting when its checks fail. Wider training and robustness evaluation remain ongoing research.",
-      tag: 'Modelling'
-    },
-    {
       title: 'Cloud Computation Cache',
       body: 'In deployments that allow it, Previsio can reuse previously computed results to reduce execution times for recurring assets, horizons and configurations. The cache is configurable, disableable and designed to respect the client\'s confidentiality requirements.',
       tag: 'Performance'
     },
     {
-      title: 'Multivariate Forecast Model',
-      body: 'A new multivariate model currently in development. Unlike the existing models, which forecast from price history alone, this model will incorporate multiple input variables — including macroeconomic indicators, sector data and fundamental metrics — to anchor price trajectories to a broader set of drivers.',
-      tag: 'Modelling'
+      title: "Precision of Reliability Assessments",
+      body: "We continue our statistical research to achieve the highest possible precision in assessing the reliability of Previsio outputs. Our goal is to make High, Medium and Low reliability assessments increasingly rigorous, robust and supported by empirical evidence and statistical validation.",
+      tag: "Statistical research"
     }],
 
     tt_eyebrow: 'Trust · verify it yourself',
@@ -308,19 +303,14 @@ const T = {
     whats_next_status: 'In sviluppo',
     whats_next_items: [
     {
-      title: 'Pesi Adattativi per Asset e Orizzonte',
-      body: "Un'implementazione di miscelazione adattiva dei pesi è già presente come componente opzionale, disattivata per impostazione predefinita. Richiede evidenza storica compatibile e non sostituisce la pesatura di produzione quando i controlli falliscono. L'estensione dell'addestramento e della robustezza resta oggetto di ricerca.",
-      tag: 'Modellistica'
-    },
-    {
       title: 'Cache di Calcolo Cloud',
-      body: 'Nei deployment che lo consentono, Previsio può riutilizzare risultati già calcolati per ridurre i tempi di esecuzione su asset, orizzonti e configurazioni ricorrenti. La cache è configurabile, disattivabile e progettata per rispettare i vincoli di riservatezza del cliente',
+      body: 'Nei deployment che lo consentono, Previsio può riutilizzare risultati già calcolati per ridurre i tempi di esecuzione su asset, orizzonti e configurazioni ricorrenti. La cache è configurabile, disattivabile e progettata per rispettare i vincoli di riservatezza del cliente.',
       tag: 'Performance'
     },
     {
-      title: 'Modello Previsionale Multivariato',
-      body: 'Un nuovo modello multivariato attualmente in sviluppo. A differenza dei modelli esistenti, che prevedono unicamente dalla storia dei prezzi, questo modello incorporerà variabili multiple — tra cui indicatori macroeconomici, dati settoriali e metriche fondamentali — per ancorare le traiettorie di prezzo a un insieme più ampio di driver.',
-      tag: 'Modellistica'
+      title: "Precisione del Giudizio di Affidabilità",
+      body: "Proseguiamo le nostre attività di ricerca statistica per raggiungere la massima precisione possibile nella valutazione dell'affidabilità dei risultati prodotti da Previsio. L'obiettivo è rendere i giudizi di affidabilità Alta, Media e Bassa sempre più rigorosi, robusti e supportati da evidenze empiriche e validazioni statistiche.",
+      tag: "Ricerca statistica"
     }],
 
     tt_eyebrow: 'Fiducia · verificalo tu stesso',
@@ -431,19 +421,14 @@ const T = {
     whats_next_status: 'En développement',
     whats_next_items: [
     {
-      title: 'Pondérations Adaptatives par Actif et Horizon',
-      body: "Une implémentation de pondérations adaptatives existe déjà sous forme de composant facultatif, désactivé par défaut. Elle exige des preuves historiques compatibles et ne remplace pas la pondération de production si ses contrôles échouent. L'entraînement et la robustesse restent étudiés.",
-      tag: 'Modélisation'
-    },
-    {
       title: 'Cache de Calcul Cloud',
       body: 'Dans les déploiements qui le permettent, Previsio peut réutiliser des résultats déjà calculés pour réduire les temps d\'exécution sur des actifs, horizons et configurations récurrents. Le cache est configurable, désactivable et conçu pour respecter les contraintes de confidentialité du client.',
       tag: 'Performance'
     },
     {
-      title: 'Modèle de Prévision Multivarié',
-      body: 'Un nouveau modèle multivarié en cours de développement. Contrairement aux modèles existants, qui prévoient uniquement à partir de l\'historique des prix, ce modèle intégrera plusieurs variables d\'entrée — dont des indicateurs macroéconomiques, des données sectorielles et des métriques fondamentales — pour ancrer les trajectoires de prix à un ensemble plus large de facteurs.',
-      tag: 'Modélisation'
+      title: "Précision des Évaluations de Fiabilité",
+      body: "Nous poursuivons nos recherches statistiques afin d'atteindre la plus grande précision possible dans l'évaluation de la fiabilité des résultats de Previsio. Notre objectif est de rendre les évaluations de fiabilité élevée, moyenne et faible toujours plus rigoureuses, robustes et étayées par des données empiriques et des validations statistiques.",
+      tag: "Recherche statistique"
     }],
 
     tt_eyebrow: 'Confiance · vérifiez par vous-même',
@@ -554,19 +539,14 @@ const T = {
     whats_next_status: 'In Entwicklung',
     whats_next_items: [
     {
-      title: 'Adaptive Gewichte nach Asset und Horizont',
-      body: "Eine kontrollierte Implementierung adaptiver Gewichtsmischung existiert bereits als optionale, standardmäßig deaktivierte Komponente. Sie setzt kompatible historische Evidenz voraus und ersetzt Produktionsgewichte nicht bei fehlgeschlagenen Prüfungen. Weiteres Training und Robustheitstests bleiben Forschung.",
-      tag: 'Modellierung'
-    },
-    {
       title: 'Cloud-Berechnungscache',
       body: 'In Deployments, die es erlauben, kann Previsio bereits berechnete Ergebnisse wiederverwenden, um die Ausführungszeiten bei wiederkehrenden Assets, Horizonten und Konfigurationen zu reduzieren. Der Cache ist konfigurierbar, deaktivierbar und darauf ausgelegt, die Vertraulichkeitsanforderungen des Kunden zu respektieren.',
       tag: 'Performance'
     },
     {
-      title: 'Multivariates Prognosemodell',
-      body: 'Ein neues multivariates Modell, das sich derzeit in der Entwicklung befindet. Im Gegensatz zu den bestehenden Modellen, die ausschließlich aus der Preishistorie prognostizieren, wird dieses Modell mehrere Eingabevariablen integrieren — darunter makroökonomische Indikatoren, Branchendaten und Fundamentalkennzahlen — um Preisentwicklungen an einem breiteren Treiberspektrum zu verankern.',
-      tag: 'Modellierung'
+      title: "Präzision der Zuverlässigkeitsbewertungen",
+      body: "Wir setzen unsere statistische Forschung fort, um bei der Bewertung der Zuverlässigkeit der Ergebnisse von Previsio eine möglichst hohe Präzision zu erreichen. Unser Ziel ist es, die Zuverlässigkeitsbewertungen Hoch, Mittel und Niedrig immer fundierter, robuster und durch empirische Evidenz und statistische Validierung besser abzusichern.",
+      tag: "Statistische Forschung"
     }],
 
     tt_eyebrow: 'Vertrauen · überzeugen Sie sich selbst',
