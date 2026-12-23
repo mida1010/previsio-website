@@ -53,7 +53,7 @@ if (sourceLoader !== productionLoader) {
   throw new Error('landing-v11.loader.js must remain byte-identical to the verified website loader.');
 }
 
-if (!index.includes('<script src="landing-v11.loader.js?v=20261223-sync"></script>')) {
+if (!index.includes('<script src="landing-v11.loader.js?v=20261223-errors"></script>')) {
   throw new Error('index.html does not load the production website loader.');
 }
 

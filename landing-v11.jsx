@@ -91,7 +91,7 @@
       });
     })
     .then(function() {
-      return appendScript('landing-v11.bootstrap.js?v=20261223-sync', {
+      return appendScript('landing-v11.bootstrap.js?v=20261223-errors', {
         'data-previsio-bootstrap': 'current'
       });
     })

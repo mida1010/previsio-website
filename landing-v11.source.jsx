@@ -158,8 +158,8 @@ const T = {
     cta_btn2: 'Download methodology',
     perf_eyebrow: 'Validation',
     perf_h2: 'Backtest performance results',
-    perf_lede: 'Results from tests run with the Previsio platform across different assets, time horizons and methodologies. The data shows results obtained by the engine in historical out-of-sample simulations, run with walk-forward methodology and chronological holdout.',
-    perf_note: 'Figures published on 3 August 2026 and produced with the engine version of that time; the engine has changed since, so a run today can give different figures. Results from historical backtests do not guarantee future performance. Tests were run using the Standard and Thorough calculation modes, with walk-forward methodology and chronological holdout validation.',
+    perf_lede: 'Mean error of the price forecast at each time horizon: how far, on average and in percentage terms, the forecast was from the price actually reached. Every value comes from past dates on which the engine could see only the data available until then. The number of forecasts behind each value is shown next to it.',
+    perf_note: 'Updated on 23 December 2026. 1,097,109 forecasts on more than 900 assets, with starting dates from 1988 to 2026: all the test forecasts we have saved whose outcome is known, except those calculated on price data found to be wrong. Each one combines from 2 to 8 models. The same asset and date can appear more than once, with different calculation modes or versions of the engine; a run today can give different figures. Results of tests on past data do not guarantee future performance.',
     perf_mape: 'Mean Abs. % Error',
     perf_median: 'Median % Error',
     perf_directional: 'Directional Accuracy',
@@ -276,8 +276,8 @@ const T = {
     cta_btn2: 'Scarica metodologia',
     perf_eyebrow: 'Validazione',
     perf_h2: 'Risultati delle prestazioni di backtest',
-    perf_lede: 'Risultati dei test eseguiti con la piattaforma Previsio su diversi asset, orizzonti temporali e metodologie. I dati mostrano i risultati ottenuti dal motore in simulazioni storiche out-of-sample condotte con metodologia walk-forward e holdout cronologico.',
-    perf_note: 'Dati pubblicati il 3 agosto 2026 e ottenuti con la versione del motore di allora; da allora il motore è cambiato, quindi un calcolo eseguito oggi può dare valori diversi. I risultati dei backtest storici non garantiscono performance future. I test sono stati eseguiti con le modalità di calcolo Standard e Approfondita, con metodologia walk-forward e holdout cronologico.',
+    perf_lede: 'Errore medio della previsione del prezzo a ogni orizzonte: di quanto, in media e in percentuale, la previsione si è scostata dal prezzo poi raggiunto. Ogni valore viene da date passate in cui il motore vedeva solo i dati disponibili fino a quel momento. Accanto a ogni valore è indicato il numero di previsioni usate.',
+    perf_note: 'Aggiornato al 23 dicembre 2026. 1.097.109 previsioni su oltre 900 titoli e altri strumenti, con date di partenza dal 1988 al 2026: tutte le previsioni di prova che abbiamo salvato e di cui si conosce l’esito, tranne quelle calcolate su prezzi risultati sbagliati. Ognuna combina da 2 a 8 modelli. Lo stesso strumento e la stessa data possono comparire più volte, con modalità di calcolo o versioni del motore diverse; un calcolo eseguito oggi può dare valori diversi. I risultati delle prove su dati passati non garantiscono performance future.',
     perf_mape: 'Errore % assoluto medio',
     perf_median: 'Errore % mediano',
     perf_directional: 'Precisione direzionale',
@@ -394,8 +394,8 @@ const T = {
     cta_btn2: 'Télécharger la méthodologie',
     perf_eyebrow: 'Validation',
     perf_h2: 'Résultats des performances de backtest',
-    perf_lede: 'Résultats des tests exécutés avec la plateforme Previsio sur différents actifs, horizons temporels et méthodologies. Les données montrent les résultats obtenus par le moteur lors de simulations historiques out-of-sample, menées avec une méthodologie walk-forward et un holdout chronologique.',
-    perf_note: 'Chiffres publiés le 3 août 2026 et obtenus avec la version du moteur de l’époque ; le moteur a évolué depuis, un calcul lancé aujourd’hui peut donc donner des valeurs différentes. Les résultats des backtests historiques ne garantissent pas les performances futures. Les tests ont été réalisés avec les modes de calcul Standard et Approfondi, avec la méthodologie walk-forward et la validation par holdout chronologique.',
+    perf_lede: 'Erreur moyenne de la prévision de prix à chaque horizon : l’écart moyen, en pourcentage, entre la prévision et le prix réellement atteint. Chaque valeur provient de dates passées auxquelles le moteur ne voyait que les données disponibles jusque-là. Le nombre de prévisions utilisées est indiqué à côté de chaque valeur.',
+    perf_note: 'Mise à jour du 23 décembre 2026. 1 097 109 prévisions sur plus de 900 actifs, avec des dates de départ de 1988 à 2026 : toutes les prévisions de test que nous avons enregistrées et dont le résultat est connu, sauf celles calculées sur des prix qui se sont révélés erronés. Chacune combine de 2 à 8 modèles. Un même actif et une même date peuvent apparaître plusieurs fois, avec des modes de calcul ou des versions du moteur différents ; un calcul lancé aujourd’hui peut donner des valeurs différentes. Les résultats de tests sur des données passées ne garantissent pas les performances futures.',
     perf_mape: 'Erreur % absolue moyenne',
     perf_median: 'Erreur % médiane',
     perf_directional: 'Précision directionnelle',
@@ -512,8 +512,8 @@ const T = {
     cta_btn2: 'Methodologie herunterladen',
     perf_eyebrow: 'Validierung',
     perf_h2: 'Ergebnisse der Backtest-Performance',
-    perf_lede: 'Ergebnisse von Tests, die mit der Previsio-Plattform über verschiedene Assets, Zeithorizonte und Methoden durchgeführt wurden. Die Daten zeigen die vom Engine in historischen Out-of-Sample-Simulationen erzielten Ergebnisse, durchgeführt mit Walk-Forward-Methodik und chronologischem Holdout.',
-    perf_note: 'Am 3. August 2026 veröffentlichte Werte, berechnet mit der damaligen Engine-Version; die Engine hat sich seitdem verändert, eine heutige Berechnung kann daher andere Werte liefern. Ergebnisse aus historischen Backtests garantieren keine zukünftige Leistung. Tests wurden mit den Berechnungsmodi Standard und Gründlich durchgeführt, mit Walk-Forward-Methode und chronologischer Holdout-Validierung.',
+    perf_lede: 'Mittlerer Fehler der Preisprognose für jeden Zeithorizont: wie weit die Prognose im Durchschnitt, in Prozent, vom später erreichten Preis entfernt war. Jeder Wert stammt von vergangenen Zeitpunkten, zu denen die Engine nur die bis dahin verfügbaren Daten sah. Neben jedem Wert steht die Anzahl der verwendeten Prognosen.',
+    perf_note: 'Stand: 23. Dezember 2026. 1.097.109 Prognosen für mehr als 900 Werte, mit Startdaten von 1988 bis 2026: alle von uns gespeicherten Testprognosen, deren Ergebnis bekannt ist, außer jenen, die auf nachweislich falschen Preisdaten berechnet wurden. Jede kombiniert 2 bis 8 Modelle. Derselbe Wert und dasselbe Datum können mehrfach vorkommen, mit unterschiedlichen Berechnungsmodi oder Engine-Versionen; eine heutige Berechnung kann andere Werte liefern. Ergebnisse von Tests mit vergangenen Daten garantieren keine zukünftige Leistung.',
     perf_mape: 'Mittlerer abs. % Fehler',
     perf_median: 'Medianer % Fehler',
     perf_directional: 'Richtungsgenauigkeit',
@@ -3331,93 +3331,50 @@ function Footer() {
    ============================================================ */
 function PerformanceSnapshot() {
   const { t, lang } = useLanguage();
-  const [activeHorizon, setActiveHorizon] = React.useState('1M');
 
-  const horizons = ['1D', '1W', '1M', '3M', '6M', '1Y', '2Y', '3Y'];
+  /* Mean absolute percentage error of every saved test forecast with a known outcome, and how many
+     forecasts are behind each value (research/confronto_prezzo_fermo_20261223, final_mean.csv). */
+  const results = [
+    { id: '1D', mape: 1.34, n: 134587, label: { en: '1 day', it: '1 giorno', fr: '1 jour', de: '1 Tag' } },
+    { id: '3D', mape: 2.36, n: 117065, label: { en: '3 days', it: '3 giorni', fr: '3 jours', de: '3 Tage' } },
+    { id: '1W', mape: 3.13, n: 126422, label: { en: '1 week', it: '1 settimana', fr: '1 semaine', de: '1 Woche' } },
+    { id: '2W', mape: 4.37, n: 116247, label: { en: '2 weeks', it: '2 settimane', fr: '2 semaines', de: '2 Wochen' } },
+    { id: '1M', mape: 6.28, n: 139525, label: { en: '1 month', it: '1 mese', fr: '1 mois', de: '1 Monat' } },
+    { id: '6W', mape: 8.38, n: 11084, label: { en: '6 weeks', it: '6 settimane', fr: '6 semaines', de: '6 Wochen' } },
+    { id: '2M', mape: 9.36, n: 69795, label: { en: '2 months', it: '2 mesi', fr: '2 mois', de: '2 Monate' } },
+    { id: '3M', mape: 12.70, n: 212369, label: { en: '3 months', it: '3 mesi', fr: '3 mois', de: '3 Monate' } },
+    { id: '4M', mape: 14.24, n: 152402, label: { en: '4 months', it: '4 mesi', fr: '4 mois', de: '4 Monate' } },
+    { id: '6M', mape: 14.76, n: 6245, label: { en: '6 months', it: '6 mesi', fr: '6 mois', de: '6 Monate' } },
+    { id: '1Y', mape: 30.10, n: 9434, label: { en: '1 year', it: '1 anno', fr: '1 an', de: '1 Jahr' } },
+    { id: '2Y', mape: 34.70, n: 708, label: { en: '2 years', it: '2 anni', fr: '2 ans', de: '2 Jahre' } },
+    { id: '3Y', mape: 55.21, n: 736, label: { en: '3 years', it: '3 anni', fr: '3 ans', de: '3 Jahre' } },
+    { id: '6Y', mape: 56.11, n: 239, label: { en: '6 years', it: '6 anni', fr: '6 ans', de: '6 Jahre' } },
+    { id: '10Y', mape: 67.30, n: 251, label: { en: '10 years', it: '10 anni', fr: '10 ans', de: '10 Jahre' } }
+  ];
 
-  /* Real data — extracted directly from the backtest_statistics workbook (same_300 / random_500 datasets) */
-  const perfData = {
-    '1D': { random: { mape: '1.32%', median: '0.91%', dir: '—', obs: '500' }, same: { mape: '0.92%', median: '0.85%', dir: '50.69%', obs: '300' } },
-    '1W': { random: { mape: '3.14%', median: '2.13%', dir: '51.20%', obs: '500' }, same: { mape: '2.80%', median: '2.32%', dir: '41.67%', obs: '300' } },
-    '1M': { random: { mape: '5.87%', median: '4.32%', dir: '54.95%', obs: '500' }, same: { mape: '4.53%', median: '3.84%', dir: '45.45%', obs: '300' } },
-    '3M': { random: { mape: '11.51%', median: '7.39%', dir: '46.23%', obs: '500' }, same: { mape: '9.25%', median: '7.87%', dir: '51.00%', obs: '300' } },
-    '6M': { random: { mape: '17.86%', median: '13.91%', dir: '49.13%', obs: '500' }, same: { mape: '18.74%', median: '16.16%', dir: '39.46%', obs: '300' } },
-    '1Y': { random: { mape: '24.18%', median: '16.97%', dir: '59.63%', obs: '500' }, same: { mape: '22.88%', median: '16.18%', dir: '69.01%', obs: '300' } },
-    '2Y': { random: { mape: '34.86%', median: '26.71%', dir: '48.32%', obs: '500' }, same: { mape: '34.17%', median: '33.29%', dir: '62.71%', obs: '300' } },
-    '3Y': { random: { mape: '25.63%', median: '24.55%', dir: '58.27%', obs: '500' }, same: { mape: '37.51%', median: '37.09%', dir: '59.00%', obs: '300' } }
-  };
-
-  const current = perfData[activeHorizon];
+  const locale = { en: 'en-US', it: 'it-IT', fr: 'fr-FR', de: 'de-DE' }[lang] || 'en-US';
+  const percent = (v) => v.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (lang === 'fr' || lang === 'de' ? '\u00a0%' : '%');
+  const count = (v) => v.toLocaleString(locale, { useGrouping: 'always' });
 
   const labels = {
-    mape: { en: 'Mean Abs. % Error', it: 'Errore % assoluto medio', fr: 'Erreur % absolue moyenne', de: 'Mittlerer abs. % Fehler' },
-    median: { en: 'Median % Error', it: 'Errore % mediano', fr: 'Erreur % médiane', de: 'Medianer % Fehler' },
-    dir: { en: 'Directional Accuracy', it: 'Precisione direzionale', fr: 'Précision directionnelle', de: 'Richtungsgenauigkeit' },
-    obs: { en: 'Observations', it: 'Osservazioni', fr: 'Observations', de: 'Beobachtungen' },
-    random: { en: 'Random Date Test', it: 'Test date casuali', fr: 'Test dates aléatoires', de: 'Zufälliger Datumstest' },
-    same: { en: 'Same Date Test', it: 'Test stessa data', fr: 'Test même date', de: 'Gleicher Datumstest' },
-    download: { en: 'Download CSV', it: 'Scarica CSV', fr: 'Télécharger CSV', de: 'CSV herunterladen' },
-    illustrative: { en: 'Validation runs · Medium and long-term analysis', it: 'Run di validazione · Modalità analisi medium e long-term', fr: 'Runs de validation · Analyse medium et long-terme', de: 'Validierungsläufe · Medium- und Langfristanalyse' }
+    error: { en: 'Mean error', it: 'Errore medio', fr: 'Erreur moyenne', de: 'Mittlerer Fehler' },
+    forecasts: { en: 'forecasts', it: 'previsioni', fr: 'prévisions', de: 'Prognosen' },
+    download: { en: 'Download CSV', it: 'Scarica CSV', fr: 'Télécharger CSV', de: 'CSV herunterladen' }
   };
   const l = (k) => labels[k][lang] || labels[k]['en'];
 
   const downloadCSV = () => {
-    const headers = ['Horizon', 'Test Type', 'MAPE', 'Median Error %', 'Directional Accuracy', 'Observations'];
-    const rows = [];
-    horizons.forEach((h) => {
-      const d = perfData[h];
-      rows.push([h, 'Random Date', d.random.mape, d.random.median, d.random.dir, d.random.obs]);
-      rows.push([h, 'Same Date', d.same.mape, d.same.median, d.same.dir, d.same.obs]);
-    });
-    const csv = [headers, ...rows].map((r) => r.join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
+    const rows = [['Horizon', 'Mean Absolute % Error', 'Forecasts'], ...results.map((r) => [r.label.en, r.mape.toFixed(2) + '%', r.n])];
+    const blob = new Blob([rows.map((r) => r.join(',')).join('\n')], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Previsio_Validation_${activeHorizon}.csv`;
+    a.download = 'Previsio_Validation.csv';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   };
-
-  const MetricCard = ({ label, value, accent }) =>
-  <div style={{
-    padding: '16px 18px',
-    background: 'rgba(0,0,0,0.25)',
-    border: `1px solid ${accent ? 'rgba(212,175,55,0.18)' : 'var(--border-subtle)'}`,
-    borderRadius: 8,
-    transition: 'border-color 0.2s'
-  }}>
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text-muted)', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 8 }}>{label}</div>
-      <div style={{ fontSize: 26, fontWeight: 400, letterSpacing: '-0.01em', color: accent ? 'var(--gold-primary)' : 'var(--text-main)' }}>{value}</div>
-    </div>;
-
-
-  const TestColumn = ({ type, data, colorAccent }) =>
-  <div style={{ display: 'grid', gap: 10 }}>
-      <div style={{
-      display: 'flex', alignItems: 'center', gap: 8,
-      fontFamily: 'var(--font-mono)', fontSize: 13,
-      color: colorAccent, letterSpacing: '0.16em', textTransform: 'uppercase',
-      paddingBottom: 10, borderBottom: `1px solid ${colorAccent}33`,
-      marginBottom: 2
-    }}>
-        <span style={{ width: 8, height: 8, borderRadius: 2, background: colorAccent, flexShrink: 0, display: 'inline-block' }}></span>
-        {l(type)}
-      </div>
-      <MetricCard label={l('mape')} value={data.mape} accent={type === 'random'} />
-      <MetricCard label={l('median')} value={data.median} />
-      <div style={{
-      padding: '10px 18px', background: 'rgba(0,0,0,0.15)',
-      border: '1px solid var(--border-subtle)', borderRadius: 8,
-      display: 'flex', justifyContent: 'space-between', alignItems: 'center'
-    }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text-muted)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>{l('obs')}</span>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text-main)' }}>{data.obs}</span>
-      </div>
-    </div>;
-
 
   return (
     <section id="validation">
@@ -3431,48 +3388,20 @@ function PerformanceSnapshot() {
         </Reveal>
 
         <Reveal>
-          {/* Horizon selector */}
-          <div style={{ marginBottom: 32 }}>
-            <div style={{
-              fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--gold-primary)',
-              letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: 12
+          <div className="perf-grid">
+            {results.map((r) =>
+            <div key={r.id} style={{
+              padding: '16px 18px',
+              background: 'rgba(0,0,0,0.25)',
+              border: '1px solid var(--border-subtle)',
+              borderRadius: 8
             }}>
-              {lang === 'it' ? 'SELEZIONA ORIZZONTE' : lang === 'fr' ? 'SÉLECTIONNER HORIZON' : lang === 'de' ? 'HORIZONT WÄHLEN' : 'SELECT HORIZON'}
-            </div>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {horizons.map((h) =>
-              <button
-                key={h}
-                onClick={() => setActiveHorizon(h)}
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 13,
-                  fontWeight: activeHorizon === h ? 600 : 400,
-                  letterSpacing: '0.1em',
-                  padding: '9px 18px',
-                  borderRadius: 6,
-                  border: activeHorizon === h ? '1px solid var(--gold-primary)' : '1px solid var(--border-subtle)',
-                  background: activeHorizon === h ? 'rgba(212,175,55,0.12)' : 'transparent',
-                  color: activeHorizon === h ? 'var(--gold-primary)' : 'var(--text-muted)',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseEnter={(e) => {if (activeHorizon !== h) {e.currentTarget.style.borderColor = 'var(--border-strong)';e.currentTarget.style.color = 'var(--text-main)';}}}
-                onMouseLeave={(e) => {if (activeHorizon !== h) {e.currentTarget.style.borderColor = 'var(--border-subtle)';e.currentTarget.style.color = 'var(--text-muted)';}}}>
-                {h}</button>
-              )}
-            </div>
-          </div>
-
-          {/* Metrics split by test type */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 20,
-            marginBottom: 24
-          }}>
-            <TestColumn type="random" data={current.random} colorAccent="var(--gold-primary)" />
-            <TestColumn type="same" data={current.same} colorAccent="var(--neutral)" />
+                <div style={{ fontSize: 15, color: 'var(--gold-primary)', marginBottom: 10 }}>{r.label[lang] || r.label.en}</div>
+                <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>{l('error')}</div>
+                <div style={{ fontSize: 26, fontWeight: 400, letterSpacing: '-0.01em', color: 'var(--text-main)' }}>{percent(r.mape)}</div>
+                <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 8 }}>{count(r.n)} {l('forecasts')}</div>
+              </div>
+            )}
           </div>
 
           {/* Download CSV */}
@@ -3492,7 +3421,7 @@ function PerformanceSnapshot() {
               onMouseEnter={(e) => {e.currentTarget.style.background = 'rgba(212,175,55,0.12)';}}
               onMouseLeave={(e) => {e.currentTarget.style.background = 'rgba(212,175,55,0.06)';}}>
               
-              ↓ {l('download')} · {activeHorizon}
+              ↓ {l('download')}
             </button>
           </div>
 
@@ -3501,9 +3430,9 @@ function PerformanceSnapshot() {
       </div>
 
       <style>{`
-        @media (max-width: 640px) {
-          #validation .perf-cols { grid-template-columns: 1fr !important; }
-        }
+        #validation .perf-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+        @media (max-width: 960px) { #validation .perf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { #validation .perf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       `}</style>
     </section>);
 
