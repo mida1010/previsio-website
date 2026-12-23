@@ -55,7 +55,7 @@
 
   try {
     var request = new XMLHttpRequest();
-    request.open('GET', 'faq-data.source.js?v=20261223-errors', false);
+    request.open('GET', 'faq-data.source.js?v=20261223-moves', false);
     request.send(null);
 
     if (request.status !== 0 && (request.status < 200 || request.status >= 300)) {
