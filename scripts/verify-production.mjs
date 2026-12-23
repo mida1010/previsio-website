@@ -53,7 +53,7 @@ if (sourceLoader !== productionLoader) {
   throw new Error('landing-v11.loader.js must remain byte-identical to the verified website loader.');
 }
 
-if (!index.includes('<script src="landing-v11.loader.js?v=20261218-chat"></script>')) {
+if (!index.includes('<script src="landing-v11.loader.js?v=20261223-sync"></script>')) {
   throw new Error('index.html does not load the production website loader.');
 }
 
@@ -115,5 +115,35 @@ assert.equal($('ol li').length, 2);
 assert.equal($('a').eq(0).attr('href'), 'https://example.com/?a=1&b=2');
 assert.equal($('a').eq(1).attr('href'), 'Request.html#docs');
 assert.equal($('a').eq(2).attr('href'), 'mailto:a@example.com');
+// The formula filter must remove formulas and leave ordinary sentences and lists alone.
+const stripStart = source.indexOf('const PX_MATH_CHARS');
+const stripEnd = source.indexOf('/* Render untrusted chat text', stripStart);
+assert.ok(stripStart >= 0 && stripEnd > stripStart);
+const strip = new Function(source.slice(stripStart, stripEnd) + ';return pxStripFormulas;')();
+for (const kept of [
+  'From $100 to $120 the forecast rises.',
+  '- Settings → Speed',
+  '- 3 × Live Forecast',
+  '- Short: ≤ 91 days',
+  '- PI 80% · H20'
+]) {
+  assert.deepEqual(strip(kept), { text: kept, removed: false });
+}
+for (const formula of ['\\[ x = \\frac{a}{b} \\]', '$x^2 + y$', 'w = 1 / e', '∑ w']) {
+  assert.deepEqual(strip(formula), { text: '', removed: true });
+}
+// The suggested questions are questions of the FAQ, word for word, in every language.
+const faqWindow = {};
+new Function('window', await read('faq-data.source.js'))(faqWindow);
+const faqQuestions = faqWindow.FAQ_DATA.categories.flatMap((category) => category.questions.map((item) => item.q));
+const suggested = new Function('return {' + source.slice(source.indexOf('  suggestions: {'), source.indexOf('  suggestionsLabel:')) + '};')().suggestions;
+for (const language of ['en', 'it', 'fr', 'de']) {
+  assert.equal(suggested[language].length, 4);
+  for (const question of suggested[language]) {
+    assert.ok(faqQuestions.some((item) => item[language] === question), `Not a question of the FAQ: ${question}`);
+  }
+}
+// Codes of the service are never shown to a visitor.
+assert.ok(!source.includes('result.error'));
 console.log('Chat rendering regression checks passed.');
 console.log('Production verification passed. React is bundled and no runtime JSX compiler is loaded.');

@@ -2245,6 +2245,9 @@
   .px-chat-msg.rich code { font-family: var(--font-mono); font-size: 11.5px; background: rgba(0,0,0,0.45); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 5px; color: var(--gold-light); }
   .px-chat-msg.rich a { color: var(--gold-primary); text-decoration: underline; text-underline-offset: 2px; }
   .px-chat-msg.rich a:hover { color: var(--gold-light); }
+  .px-chat-suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+  .px-chat-suggestion { font: inherit; font-size: 12.5px; line-height: 1.4; text-align: left; color: var(--gold-light); background: transparent; border: 1px solid var(--border-gold); border-radius: 12px; padding: 7px 12px; cursor: pointer; }
+  .px-chat-suggestion:hover, .px-chat-suggestion:focus-visible { background: rgba(212,175,55,0.12); outline: none; }
   .px-chat-docs { display: inline-block; margin-top: 7px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1px; line-height: 1.5; transition: color 0.2s ease, border-color 0.2s ease; }
   .px-chat-docs-arrow { margin-left: 6px; white-space: nowrap; }
   .px-chat-docs:hover { color: var(--gold-primary); border-color: var(--border-gold); }
@@ -2328,7 +2331,7 @@
   <div id="root"></div>
 
 
-  <script src="landing-v11.loader.js?v=20261218-chat"></script>
+  <script src="landing-v11.loader.js?v=20261223-sync"></script>
 
   <script>
     // Map resource IDs to URLs for the bundled version
