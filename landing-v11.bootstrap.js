@@ -145,7 +145,7 @@
     }
 
     const script = document.createElement('script');
-    script.src = 'landing-v11.bundle.js?v=20261224-chat';
+    script.src = 'landing-v11.bundle.js?v=20261226-errors';
     script.async = false;
     script.dataset.previsioProductionBundle = 'current';
     script.onload = () => {

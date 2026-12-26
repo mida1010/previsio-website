@@ -91,7 +91,7 @@
       });
     })
     .then(function() {
-      return appendScript('landing-v11.bootstrap.js?v=20261224-chat', {
+      return appendScript('landing-v11.bootstrap.js?v=20261226-errors', {
         'data-previsio-bootstrap': 'current'
       });
     })

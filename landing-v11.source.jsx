@@ -159,7 +159,7 @@ const T = {
     perf_eyebrow: 'Validation',
     perf_h2: 'Backtest performance results',
     perf_lede: 'Mean error of the price forecast at each time horizon: how far, on average and in percentage terms, the forecast was from the price actually reached. Every value comes from past dates on which the engine could see only the data available until then. The number of forecasts behind each value is shown next to it.',
-    perf_note: 'Updated on 23 December 2026. 1,097,109 forecasts on more than 900 assets, with starting dates from 1988 to 2026: all the test forecasts we have saved whose outcome is known, except those calculated on price data found to be wrong. Each one combines from 2 to 8 models. The same asset and date can appear more than once, with different calculation modes or versions of the engine; a run today can give different figures. We continue to generate new forecasts and update these validation results as actual outcomes become available. Results of tests on past data do not guarantee future performance.',
+    perf_note: 'Updated on 26 December 2026. 1,169,564 forecasts on more than 1,300 assets, with starting dates from 1969 to 2026: all the test forecasts we have saved whose outcome is known, except those calculated on price data found to be wrong and 218 outliers (0.02% of the total), where the error was above 1,000%; including them, the mean error would be higher at the long horizons, above all at 6 and 10 years. Each one combines from 2 to 8 models. The same asset and date can appear more than once, with different calculation modes or versions of the engine; a run today can give different figures. We continue to generate new forecasts and update these validation results as actual outcomes become available. Results of tests on past data do not guarantee future performance.',
     perf_mape: 'Mean Abs. % Error',
     perf_median: 'Median % Error',
     perf_directional: 'Directional Accuracy',
@@ -277,7 +277,7 @@ const T = {
     perf_eyebrow: 'Validazione',
     perf_h2: 'Risultati delle prestazioni di backtest',
     perf_lede: 'Errore medio della previsione del prezzo a ogni orizzonte: di quanto, in media e in percentuale, la previsione si è scostata dal prezzo poi raggiunto. Ogni valore viene da date passate in cui il motore vedeva solo i dati disponibili fino a quel momento. Accanto a ogni valore è indicato il numero di previsioni usate.',
-    perf_note: 'Aggiornato al 23 dicembre 2026. 1.097.109 previsioni su oltre 900 titoli e altri strumenti, con date di partenza dal 1988 al 2026: tutte le previsioni di prova che abbiamo salvato e di cui si conosce l’esito, tranne quelle calcolate su prezzi risultati sbagliati. Ognuna combina da 2 a 8 modelli. Lo stesso strumento e la stessa data possono comparire più volte, con modalità di calcolo o versioni del motore diverse; un calcolo eseguito oggi può dare valori diversi. Continuiamo a generare nuove previsioni e ad aggiornare questi risultati di validazione man mano che gli esiti effettivi diventano disponibili. I risultati delle prove su dati passati non garantiscono performance future.',
+    perf_note: 'Aggiornato al 26 dicembre 2026. 1.169.564 previsioni su oltre 1.300 titoli e altri strumenti, con date di partenza dal 1969 al 2026: tutte le previsioni di prova che abbiamo salvato e di cui si conosce l’esito, tranne quelle calcolate su prezzi risultati sbagliati e 218 valori anomali (lo 0,02% del totale), con un errore superiore al 1.000%; includendoli, l’errore medio sarebbe più alto agli orizzonti lunghi, soprattutto a 6 e 10 anni. Ognuna combina da 2 a 8 modelli. Lo stesso strumento e la stessa data possono comparire più volte, con modalità di calcolo o versioni del motore diverse; un calcolo eseguito oggi può dare valori diversi. Continuiamo a generare nuove previsioni e ad aggiornare questi risultati di validazione man mano che gli esiti effettivi diventano disponibili. I risultati delle prove su dati passati non garantiscono performance future.',
     perf_mape: 'Errore % assoluto medio',
     perf_median: 'Errore % mediano',
     perf_directional: 'Precisione direzionale',
@@ -395,7 +395,7 @@ const T = {
     perf_eyebrow: 'Validation',
     perf_h2: 'Résultats des performances de backtest',
     perf_lede: 'Erreur moyenne de la prévision de prix à chaque horizon : l’écart moyen, en pourcentage, entre la prévision et le prix réellement atteint. Chaque valeur provient de dates passées auxquelles le moteur ne voyait que les données disponibles jusque-là. Le nombre de prévisions utilisées est indiqué à côté de chaque valeur.',
-    perf_note: 'Mise à jour du 23 décembre 2026. 1 097 109 prévisions sur plus de 900 actifs, avec des dates de départ de 1988 à 2026 : toutes les prévisions de test que nous avons enregistrées et dont le résultat est connu, sauf celles calculées sur des prix qui se sont révélés erronés. Chacune combine de 2 à 8 modèles. Un même actif et une même date peuvent apparaître plusieurs fois, avec des modes de calcul ou des versions du moteur différents ; un calcul lancé aujourd’hui peut donner des valeurs différentes. Nous continuons à produire de nouvelles prévisions et à actualiser ces résultats de validation à mesure que les résultats observés deviennent disponibles. Les résultats de tests sur des données passées ne garantissent pas les performances futures.',
+    perf_note: 'Mise à jour du 26 décembre 2026. 1 169 564 prévisions sur plus de 1 300 actifs, avec des dates de départ de 1969 à 2026 : toutes les prévisions de test que nous avons enregistrées et dont le résultat est connu, sauf celles calculées sur des prix qui se sont révélés erronés et 218 valeurs aberrantes (0,02 % du total), dont l’erreur dépassait 1 000 % ; en les incluant, l’erreur moyenne serait plus élevée aux horizons longs, surtout à 6 et 10 ans. Chacune combine de 2 à 8 modèles. Un même actif et une même date peuvent apparaître plusieurs fois, avec des modes de calcul ou des versions du moteur différents ; un calcul lancé aujourd’hui peut donner des valeurs différentes. Nous continuons à produire de nouvelles prévisions et à actualiser ces résultats de validation à mesure que les résultats observés deviennent disponibles. Les résultats de tests sur des données passées ne garantissent pas les performances futures.',
     perf_mape: 'Erreur % absolue moyenne',
     perf_median: 'Erreur % médiane',
     perf_directional: 'Précision directionnelle',
@@ -513,7 +513,7 @@ const T = {
     perf_eyebrow: 'Validierung',
     perf_h2: 'Ergebnisse der Backtest-Performance',
     perf_lede: 'Mittlerer Fehler der Preisprognose für jeden Zeithorizont: wie weit die Prognose im Durchschnitt, in Prozent, vom später erreichten Preis entfernt war. Jeder Wert stammt von vergangenen Zeitpunkten, zu denen die Engine nur die bis dahin verfügbaren Daten sah. Neben jedem Wert steht die Anzahl der verwendeten Prognosen.',
-    perf_note: 'Stand: 23. Dezember 2026. 1.097.109 Prognosen für mehr als 900 Werte, mit Startdaten von 1988 bis 2026: alle von uns gespeicherten Testprognosen, deren Ergebnis bekannt ist, außer jenen, die auf nachweislich falschen Preisdaten berechnet wurden. Jede kombiniert 2 bis 8 Modelle. Derselbe Wert und dasselbe Datum können mehrfach vorkommen, mit unterschiedlichen Berechnungsmodi oder Engine-Versionen; eine heutige Berechnung kann andere Werte liefern. Wir erstellen fortlaufend neue Prognosen und aktualisieren diese Validierungsergebnisse, sobald die tatsächlichen Ergebnisse vorliegen. Ergebnisse von Tests mit vergangenen Daten garantieren keine zukünftige Leistung.',
+    perf_note: 'Stand: 26. Dezember 2026. 1.169.564 Prognosen für mehr als 1.300 Werte, mit Startdaten von 1969 bis 2026: alle von uns gespeicherten Testprognosen, deren Ergebnis bekannt ist, außer jenen, die auf nachweislich falschen Preisdaten berechnet wurden, und 218 Ausreißern (0,02 % der Gesamtzahl) mit einem Fehler von über 1.000 %; mit ihnen wäre der mittlere Fehler bei den langen Horizonten höher, vor allem bei 6 und 10 Jahren. Jede kombiniert 2 bis 8 Modelle. Derselbe Wert und dasselbe Datum können mehrfach vorkommen, mit unterschiedlichen Berechnungsmodi oder Engine-Versionen; eine heutige Berechnung kann andere Werte liefern. Wir erstellen fortlaufend neue Prognosen und aktualisieren diese Validierungsergebnisse, sobald die tatsächlichen Ergebnisse vorliegen. Ergebnisse von Tests mit vergangenen Daten garantieren keine zukünftige Leistung.',
     perf_mape: 'Mittlerer abs. % Fehler',
     perf_median: 'Medianer % Fehler',
     perf_directional: 'Richtungsgenauigkeit',
@@ -3333,23 +3333,23 @@ function PerformanceSnapshot() {
   const { t, lang } = useLanguage();
 
   /* Mean absolute percentage error of every saved test forecast with a known outcome, and how many
-     forecasts are behind each value (research/confronto_prezzo_fermo_20261223, final_mean.csv). */
+     forecasts are behind each value (research/errore_orizzonti_lunghi_20261225, medie_unite.csv). */
   const results = [
     { id: '1D', mape: 1.34, n: 134587, label: { en: '1 day', it: '1 giorno', fr: '1 jour', de: '1 Tag' } },
     { id: '3D', mape: 2.36, n: 117065, label: { en: '3 days', it: '3 giorni', fr: '3 jours', de: '3 Tage' } },
-    { id: '1W', mape: 3.13, n: 126422, label: { en: '1 week', it: '1 settimana', fr: '1 semaine', de: '1 Woche' } },
+    { id: '1W', mape: 3.12, n: 132313, label: { en: '1 week', it: '1 settimana', fr: '1 semaine', de: '1 Woche' } },
     { id: '2W', mape: 4.37, n: 116247, label: { en: '2 weeks', it: '2 settimane', fr: '2 semaines', de: '2 Wochen' } },
-    { id: '1M', mape: 6.28, n: 139525, label: { en: '1 month', it: '1 mese', fr: '1 mois', de: '1 Monat' } },
-    { id: '6W', mape: 8.38, n: 11084, label: { en: '6 weeks', it: '6 settimane', fr: '6 semaines', de: '6 Wochen' } },
+    { id: '1M', mape: 6.27, n: 145416, label: { en: '1 month', it: '1 mese', fr: '1 mois', de: '1 Monat' } },
+    { id: '6W', mape: 8.35, n: 16714, label: { en: '6 weeks', it: '6 settimane', fr: '6 semaines', de: '6 Wochen' } },
     { id: '2M', mape: 9.36, n: 69795, label: { en: '2 months', it: '2 mesi', fr: '2 mois', de: '2 Monate' } },
-    { id: '3M', mape: 12.70, n: 212369, label: { en: '3 months', it: '3 mesi', fr: '3 mois', de: '3 Monate' } },
+    { id: '3M', mape: 12.67, n: 218260, label: { en: '3 months', it: '3 mesi', fr: '3 mois', de: '3 Monate' } },
     { id: '4M', mape: 14.24, n: 152402, label: { en: '4 months', it: '4 mesi', fr: '4 mois', de: '4 Monate' } },
-    { id: '6M', mape: 14.76, n: 6245, label: { en: '6 months', it: '6 mesi', fr: '6 mois', de: '6 Monate' } },
-    { id: '1Y', mape: 30.10, n: 9434, label: { en: '1 year', it: '1 anno', fr: '1 an', de: '1 Jahr' } },
-    { id: '2Y', mape: 34.70, n: 708, label: { en: '2 years', it: '2 anni', fr: '2 ans', de: '2 Jahre' } },
-    { id: '3Y', mape: 55.21, n: 736, label: { en: '3 years', it: '3 anni', fr: '3 ans', de: '3 Jahre' } },
-    { id: '6Y', mape: 56.11, n: 239, label: { en: '6 years', it: '6 anni', fr: '6 ans', de: '6 Jahre' } },
-    { id: '10Y', mape: 67.30, n: 251, label: { en: '10 years', it: '10 anni', fr: '10 ans', de: '10 Jahre' } }
+    { id: '6M', mape: 17.04, n: 14963, label: { en: '6 months', it: '6 mesi', fr: '6 mois', de: '6 Monate' } },
+    { id: '1Y', mape: 29.18, n: 18033, label: { en: '1 year', it: '1 anno', fr: '1 an', de: '1 Jahr' } },
+    { id: '2Y', mape: 38.52, n: 9437, label: { en: '2 years', it: '2 anni', fr: '2 ans', de: '2 Jahre' } },
+    { id: '3Y', mape: 42.52, n: 9379, label: { en: '3 years', it: '3 anni', fr: '3 ans', de: '3 Jahre' } },
+    { id: '6Y', mape: 59.37, n: 8829, label: { en: '6 years', it: '6 anni', fr: '6 ans', de: '6 Jahre' } },
+    { id: '10Y', mape: 65.82, n: 6124, label: { en: '10 years', it: '10 anni', fr: '10 ans', de: '10 Jahre' } }
   ];
 
   const locale = { en: 'en-US', it: 'it-IT', fr: 'fr-FR', de: 'de-DE' }[lang] || 'en-US';
