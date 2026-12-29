@@ -91,7 +91,7 @@
       });
     })
     .then(function() {
-      return appendScript('landing-v11.bootstrap.js?v=20261226-errors', {
+      return appendScript('landing-v11.bootstrap.js?v=20261229-median', {
         'data-previsio-bootstrap': 'current'
       });
     })
